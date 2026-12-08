@@ -43,6 +43,24 @@ int main(void) {
         fprintf(stderr, "dataA file not created properly initially");
         return EXIT_FAILURE;
     }
+
+/*--------------------------------------------------------------------*/
+    /* writes the name into the dataA file. returns
+    EXIT_FAILURE if not done properly 22 bytes printed */ 
+    if(fputs("Zashaan Tahaqqum Shaik", pCreatedFile) == -1) {
+        fprintf(stderr, "dataA file not populated properly");
+        fclose(pCreatedFile);
+        return EXIT_FAILURE;
+    }
+
+    /* writes the string end char into the dataA file. returns
+    EXIT_FAILURE if not done properly 23 bytes printed so far */
+    if(fputc('\0', pCreatedFile) == -1) {
+        fprintf(stderr, "dataA file string end char add failed");
+        fclose(pCreatedFile);
+        return EXIT_FAILURE;
+    }
+
 /*--------------------------------------------------------------------*/
     /* this part is the part that adds the machine code */
     /* adr x0, grade */
@@ -53,8 +71,6 @@ int main(void) {
         fclose(pCreatedFile);
         return EXIT_FAILURE;
     }
-    /* to go to the next spot */
-    ulNameAddy += 4;
     
     /* mov w1, #'A' */
     uiIntsr = MiniAssembler_mov(1, 'A');
@@ -64,8 +80,6 @@ int main(void) {
         fclose(pCreatedFile);
         return EXIT_FAILURE;
     }
-    /* to go to the next spot */
-    ulNameAddy += 4;
 
     /* strb w1, [x0] */
     uiIntsr = MiniAssembler_strb(1, 0);
@@ -75,37 +89,17 @@ int main(void) {
         fclose(pCreatedFile);
         return EXIT_FAILURE;
     }
-    /* to go to the next spot */
-    ulNameAddy += 4;
 
     /* b printf("%c is your grade.\n", grade); */
-    uiIntsr = MiniAssembler_b(ulPrintAddy, ulNameAddy);
+    uiIntsr = MiniAssembler_b(ulPrintAddy, ulNameAddy + 12);
     /* checks that it has been written properly */
     if(fwrite(&uiIntsr, sizeof(uiIntsr), 1, pCreatedFile) != 1) {
         fprintf(stderr, "error in b write to file");
         fclose(pCreatedFile);
         return EXIT_FAILURE;
     }
-    /* to go to the next spot */
-    ulNameAddy += 4;
 
 /*--------------------------------------------------------------------*/
-    /* so far 16 bytes have been written and need to now add name */
-    /* writes the name into the dataA file. returns
-    EXIT_FAILURE if not done properly 38 bytes printed */ 
-    if(fputs("Zashaan Tahaqqum Shaik", pCreatedFile) == -1) {
-        fprintf(stderr, "dataA file not populated properly");
-        fclose(pCreatedFile);
-        return EXIT_FAILURE;
-    }
-
-    /* writes the string end char into the dataA file. returns
-    EXIT_FAILURE if not done properly 39 bytes printed so far */
-    if(fputc('\0', pCreatedFile) == -1) {
-        fprintf(stderr, "dataA file string end char add failed");
-        fclose(pCreatedFile);
-        return EXIT_FAILURE;
-    }
 
     /* writes the extra bytes into the dataA file. returns
     EXIT_FAILURE if not done properly 48 characters printed total */
