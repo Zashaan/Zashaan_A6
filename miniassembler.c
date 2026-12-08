@@ -83,7 +83,7 @@ unsigned int MiniAssembler_strb(unsigned int uiFromReg,
    unsigned int uiToReg)
 {
    unsigned int uiInstr;
-   
+
    /* Base Instruction Code */
    uiInstr = 0x39000000;
 
@@ -108,7 +108,7 @@ unsigned int MiniAssembler_b(unsigned long ulAddr,
    uiInstr = 0x14000000;
 
    /* calculate the displacement */
-   uiDisp = (unsigned int)(ulAddr - ulAddrOfThisInstr);
+   uiDisp = (unsigned int)((ulAddr - ulAddrOfThisInstr) / 4);
 
    /* put the displacement into the instructions */
    setField(uiDisp, 0, &uiInstr, 0, 26);
