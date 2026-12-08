@@ -62,7 +62,7 @@ int main(void) {
     }
 
     /* need to update the value of ulNameAddy now since this is added */
-    ulNameAddy += 23;
+    ulNameAddy += 24;
 
 /*--------------------------------------------------------------------*/
     /* this part is the part that adds the machine code */
@@ -97,7 +97,7 @@ int main(void) {
     uiIntsr = MiniAssembler_b(ulPrintAddy, ulNameAddy + 12);
     /* checks that it has been written properly */
     if(fwrite(&uiIntsr, sizeof(uiIntsr), 1, pCreatedFile) != 1) {
-        fprintf(stderr, "error in b write to file");
+        fprintf(stderr, "error in a write to file");
         fclose(pCreatedFile);
         return EXIT_FAILURE;
     }
