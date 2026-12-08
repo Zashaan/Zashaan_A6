@@ -61,6 +61,9 @@ int main(void) {
         return EXIT_FAILURE;
     }
 
+    /* need to update the value of ulNameAddy now since this is added */
+    ulNameAddy += 23;
+
 /*--------------------------------------------------------------------*/
     /* this part is the part that adds the machine code */
     /* adr x0, grade */
