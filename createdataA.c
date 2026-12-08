@@ -118,7 +118,7 @@ int main(void) {
 /*--------------------------------------------------------------------*/
 
     /* adds the address that should be fed into the x30 position */
-    if(fwrite(&ulNameAddy, sizeof(ulNameAddy), 1, pCreatedFile) == -1) {
+    if(fwrite(&ulNameAddy, sizeof(ulNameAddy), 1, pCreatedFile) != 1) {
         fprintf(stderr, "population of the target address failed");
         fclose(pCreatedFile);
         return EXIT_FAILURE;
