@@ -83,8 +83,7 @@ unsigned int MiniAssembler_strb(unsigned int uiFromReg,
    unsigned int uiToReg)
 {
    unsigned int uiInstr;
-   unsigned int uiDisp;
-
+   
    /* Base Instruction Code */
    uiInstr = 0x39000000;
 
