@@ -62,7 +62,7 @@ int main(void) {
     }
 
     /* need to update the value of ulNameAddy now since this is added */
-    ulNameAddy += 24;
+    ulNameAddy += 23;
 
 /*--------------------------------------------------------------------*/
     /* this part is the part that adds the machine code */
