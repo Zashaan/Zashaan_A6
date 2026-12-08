@@ -47,7 +47,7 @@ int main(void) {
 
     /* writes the extra bytes into the dataB file. returns
     EXIT_FAILURE if not done properly 48 characters printed total */
-    if(fputs("steph curry for 3. bang..\0", 
+    if(fputs("steph curry for 3. banggg", 
         pCreatedFile) == -1) {
         fprintf(stderr, "dataB file padding add failed");
         fclose(pCreatedFile);
