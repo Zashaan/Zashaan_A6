@@ -46,15 +46,15 @@ int main(void) {
 
 /*--------------------------------------------------------------------*/
     /* writes the name into the dataA file. returns
-    EXIT_FAILURE if not done properly 22 bytes printed */ 
-    if(fputs("Zashaan Tahaqqum Shaik", pCreatedFile) == -1) {
+    EXIT_FAILURE if not done properly 13 bytes printed */ 
+    if(fputs("Zashaan Shaik", pCreatedFile) == -1) {
         fprintf(stderr, "dataA file not populated properly");
         fclose(pCreatedFile);
         return EXIT_FAILURE;
     }
 
     /* writes the string end char into the dataA file. returns
-    EXIT_FAILURE if not done properly 23 bytes printed so far */
+    EXIT_FAILURE if not done properly 14 bytes printed so far */
     if(fputc('\0', pCreatedFile) == -1) {
         fprintf(stderr, "dataA file string end char add failed");
         fclose(pCreatedFile);
@@ -63,7 +63,7 @@ int main(void) {
 
     /* writes one padding char into the dataA file. returns
     EXIT_FAILURE if not done properly 32 bytes printed so far */
-    if(fputs("steph cur", pCreatedFile) == -1) {
+    if(fputs("steph curry from 3", pCreatedFile) == -1) {
         fprintf(stderr, "dataA post name padding failed");
         fclose(pCreatedFile);
         return EXIT_FAILURE;

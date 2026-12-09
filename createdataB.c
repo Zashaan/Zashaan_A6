@@ -30,15 +30,15 @@ int main(void) {
     }
 
     /* writes the name into the dataB file. returns
-    EXIT_FAILURE if not done properly 22 characters printed */ 
-    if(fputs("Zashaan Tahaqqum Shaik", pCreatedFile) == -1) {
+    EXIT_FAILURE if not done properly 13 characters printed */ 
+    if(fputs("Zashaan Shaik", pCreatedFile) == -1) {
         fprintf(stderr, "dataB file not populated properly");
         fclose(pCreatedFile);
         return EXIT_FAILURE;
     }
 
     /* writes the string end char into the dataB file. returns
-    EXIT_FAILURE if not done properly 23 characters printed so far */
+    EXIT_FAILURE if not done properly 14 characters printed so far */
     if(fputc('\0', pCreatedFile) == -1) {
         fprintf(stderr, "dataB file string end char add failed");
         fclose(pCreatedFile);
@@ -47,7 +47,7 @@ int main(void) {
 
     /* writes the extra bytes into the dataB file. returns
     EXIT_FAILURE if not done properly 48 characters printed total */
-    if(fputs("steph curry for 3. banggg", 
+    if(fputs("steph curry for 3. bangggggggggggg", 
         pCreatedFile) == -1) {
         fprintf(stderr, "dataB file padding add failed");
         fclose(pCreatedFile);
