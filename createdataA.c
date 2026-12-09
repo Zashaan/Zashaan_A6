@@ -61,8 +61,16 @@ int main(void) {
         return EXIT_FAILURE;
     }
 
+    /* writes one padding char into the dataA file. returns
+    EXIT_FAILURE if not done properly 24 bytes printed so far */
+    if(fputc('z', pCreatedFile) == -1) {
+        fprintf(stderr, "dataA post name 1st padding failed");
+        fclose(pCreatedFile);
+        return EXIT_FAILURE;
+    }
+
     /* need to update the value of ulNameAddy now since this is added */
-    ulNameAddy += 23;
+    ulNameAddy += 24;
 
 /*--------------------------------------------------------------------*/
     /* this part is the part that adds the machine code */
