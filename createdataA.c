@@ -3,11 +3,11 @@
 /* Author: Zashaan Shaik                                              */
 /*--------------------------------------------------------------------*/
 
-/* Produces a file called dataA with the student name, a nullbyte, 
-padding to overrun the stack, and a set of machine code that assigns the
-grade A and skips down to the print. this is done starting by the 
-overwrite of getName's stored x30, pointing to the new machine language
-to be excecuted */
+/* Produces a file called dataA with the student name, a string end 
+byte, padding to help overrun the stack, and a set of machine code that
+assigns the grade A and skips down to the print. this is done starting 
+by the overwrite of getName's stored x30, pointing to the new machine 
+language to be excecuted */
 #include "miniassembler.h"
 #include <stdio.h>
 #include <stdlib.h>
