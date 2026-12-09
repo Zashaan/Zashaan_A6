@@ -63,7 +63,7 @@ int main(void) {
 
     /* writes one padding char into the dataA file. returns
     EXIT_FAILURE if not done properly 32 bytes printed so far */
-    if(fputc('steph cur', pCreatedFile) == -1) {
+    if(fputs("steph cur", pCreatedFile) == -1) {
         fprintf(stderr, "dataA post name padding failed");
         fclose(pCreatedFile);
         return EXIT_FAILURE;
