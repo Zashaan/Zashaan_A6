@@ -1,6 +1,6 @@
 /*--------------------------------------------------------------------*/
 /* miniassembler.c                                                    */
-/* Author: Bob Dondero, Donna Gabai                                   */
+/* Author: Bob Dondero, Donna Gabai, Zashaan Shaik                    */
 /*--------------------------------------------------------------------*/
 
 #include "miniassembler.h"

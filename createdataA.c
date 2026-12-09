@@ -101,7 +101,7 @@ int main(void) {
         return EXIT_FAILURE;
     }
 
-    /* b printf("%c is your grade.\n", grade); */
+    /* b 0x40089cUL */
     uiIntsr = MiniAssembler_b(ulPrintAddy, ulNameAddy + 12);
     /* checks that it has been written properly */
     if(fwrite(&uiIntsr, sizeof(uiIntsr), 1, pCreatedFile) != 1) {
