@@ -114,7 +114,7 @@ int main(void) {
 
     /* writes the extra bytes into the dataA file. returns
     EXIT_FAILURE if not done properly 48 characters printed total */
-    if(fputs("steph cur", pCreatedFile) == -1) {
+    if(fputs("steph cu", pCreatedFile) == -1) {
         fprintf(stderr, "dataA file padding add failed");
         fclose(pCreatedFile);
         return EXIT_FAILURE;
