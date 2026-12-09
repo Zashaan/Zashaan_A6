@@ -86,7 +86,7 @@ int main(void) {
     }
 
     /* b 0x4008ac */
-    uiIntsr = MiniAssembler_b(ulPrintAddy, ulNameAddy + 12);
+    uiIntsr = MiniAssembler_b(ulPrintAddy, ulNameAddy + 4);
     /* checks that it has been written properly */
     if(fwrite(&uiIntsr, sizeof(uiIntsr), 1, pCreatedFile) != 1) {
         fprintf(stderr, "error in a write to file");
@@ -99,15 +99,15 @@ int main(void) {
 /*--------------------------------------------------------------------*/
 
     /* writes the custom string into the dataAplus file. returns
-    EXIT_FAILURE if not done properly 42 characters printed total */
-    if(fputs("A+ is your grade.\n", pCreatedFile) == -1) {
+    EXIT_FAILURE if not done properly 41 characters printed total */
+    if(fputs("A+ is your grade.", pCreatedFile) == -1) {
         fprintf(stderr, "dataAplus file custom string failed");
         fclose(pCreatedFile);
         return EXIT_FAILURE;
     }
 
     /* writes the string end char into the dataAplus file. returns
-    EXIT_FAILURE if not done properly 43 bytes printed so far */
+    EXIT_FAILURE if not done properly 42 bytes printed so far */
     if(fputc('\0', pCreatedFile) == -1) {
         fprintf(stderr, "dataAplus file string end char add failed");
         fclose(pCreatedFile);
@@ -118,7 +118,7 @@ int main(void) {
 
     /* writes the padding into the dataAplus file. returns
     EXIT_FAILURE if not done properly 48 characters printed total */
-    if(fputs("steph", pCreatedFile) == -1) {
+    if(fputs("stephe", pCreatedFile) == -1) {
         fprintf(stderr, "dataAplus file padding add failed");
         fclose(pCreatedFile);
         return EXIT_FAILURE;
