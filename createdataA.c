@@ -62,15 +62,15 @@ int main(void) {
     }
 
     /* writes one padding char into the dataA file. returns
-    EXIT_FAILURE if not done properly 24 bytes printed so far */
-    if(fputc('z', pCreatedFile) == -1) {
-        fprintf(stderr, "dataA post name 1st padding failed");
+    EXIT_FAILURE if not done properly 32 bytes printed so far */
+    if(fputc('steph cur', pCreatedFile) == -1) {
+        fprintf(stderr, "dataA post name padding failed");
         fclose(pCreatedFile);
         return EXIT_FAILURE;
     }
 
     /* need to update the value of ulNameAddy now since this is added */
-    ulNameAddy += 24;
+    ulNameAddy += 32;
 
 /*--------------------------------------------------------------------*/
     /* this part is the part that adds the machine code */
@@ -106,16 +106,6 @@ int main(void) {
     /* checks that it has been written properly */
     if(fwrite(&uiIntsr, sizeof(uiIntsr), 1, pCreatedFile) != 1) {
         fprintf(stderr, "error in a write to file");
-        fclose(pCreatedFile);
-        return EXIT_FAILURE;
-    }
-
-/*--------------------------------------------------------------------*/
-
-    /* writes the extra bytes into the dataA file. returns
-    EXIT_FAILURE if not done properly 48 characters printed total */
-    if(fputs("steph cu", pCreatedFile) == -1) {
-        fprintf(stderr, "dataA file padding add failed");
         fclose(pCreatedFile);
         return EXIT_FAILURE;
     }
